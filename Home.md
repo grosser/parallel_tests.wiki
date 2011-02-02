@@ -11,7 +11,7 @@ At file config/sphinx.yml in test or cucumber section:
 
 ( I think searchd_log_file and query_log_file are not mandatory. )
 
-## With capybara+selenium -- by [rgo](https://github.com/rgo)
+## With capybara(~>0.4.0)+selenium -- by [rgo](https://github.com/rgo)
     Capybara.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
 
 
