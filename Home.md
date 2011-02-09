@@ -19,8 +19,9 @@ At file config/sphinx.yml in test or cucumber section:
     export CI_REPORTS=results
 
 Add spec/parallel_specs.opts with the contents:
-     --require ci/reporter/rake/rspec_loader
-     --format CI::Reporter::RSpec
+    --format progress 
+    --require ci/reporter/rake/rspec_loader
+    --format CI::Reporter::RSpec
 
 Our project has the following in test/test_helper.rb
     if ENV["CI_REPORTS"] == "results"
@@ -28,12 +29,10 @@ Our project has the following in test/test_helper.rb
     end
 
 Run the tasks like this:
-    rake "parallel:features[,,--format junit --out ${CI_REPORTS} --no-profile -r features]"
+    rake "parallel:features[,,--format progress --format junit --out ${CI_REPORTS} --no-profile -r features]"
 
 Or without rake like this:
-    bundle exec $(bundle show parallel_tests)/bin/parallel_test --type features -o '--format junit --out ${CI_REPORTS} --no-profile -r features'
-
-Also! Because of the custom formatters produce no output results, the gem assumes the build failed and will print "Features Failed" or "Tests Failed" and exit with non-zero exit code. All tests will still have been correctly logged to $CI_REPORTS though so this can be ignored.
+    bundle exec $(bundle show parallel_tests)/bin/parallel_test --type features -o '--format progress --format junit --out ${CI_REPORTS} --no-profile -r features'
 
 For more information on how to configure ci_reporter check under advanced usage on http://caldersphere.rubyforge.org/ci_reporter/
 
