@@ -16,7 +16,7 @@ At file config/sphinx.yml in test or cucumber section:
 
 ## With ci_reporter
 
-export CI_REPORTS=results
+    export CI_REPORTS=results
 
 Add spec/parallel_specs.opts with the contents:
      --require ci/reporter/rake/rspec_loader
