@@ -19,9 +19,9 @@ At file config/sphinx.yml in test or cucumber section:
     export CI_REPORTS=results
 
 Add spec/parallel_specs.opts with the contents:
-    --format progress 
+    --format progress
     --require ci/reporter/rake/rspec_loader
-    --format CI::Reporter::RSpec
+    --format CI::Reporter::RSpec:/dev/null
 
 Our project has the following in test/test_helper.rb
     if ENV["CI_REPORTS"] == "results"
