@@ -27,9 +27,11 @@ Our project has the following in test/test_helper.rb
       require "ci/reporter/rake/test_unit_loader"
     end
 
-For cucumber run the parallel:features task like this:
+Run the tasks like this:
     rake "parallel:features[,,--format junit --out ${CI_REPORTS} --no-profile -r features]"
 
+Or without rake like this:
+    bundle exec $(bundle show parallel_tests)/bin/parallel_test --type features -o '--format junit --out ${CI_REPORTS} --no-profile -r features'
 
 For more information on how to configure ci_reporter check under advanced usage on http://caldersphere.rubyforge.org/ci_reporter/
 
