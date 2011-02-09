@@ -14,5 +14,23 @@ At file config/sphinx.yml in test or cucumber section:
 ## With capybara(~>0.4.0)+selenium -- by [rgo](https://github.com/rgo)
     Capybara.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
 
+## With ci_reporter
+
+export CI_REPORTS=results
+
+Add spec/parallel_specs.opts with the contents:
+     --require ci/reporter/rake/rspec_loader
+     --format CI::Reporter::RSpec
+
+Our project has the following in test/test_helper.rb
+    if ENV["CI_REPORTS"] == "results"
+      require "ci/reporter/rake/test_unit_loader"
+    end
+
+For cucumber run the parallel:features task like this:
+    rake "parallel:features[,,--format junit --out ${CI_REPORTS} --no-profile -r features]"
+
+
+For more information on how to configure ci_reporter check under advanced usage on http://caldersphere.rubyforge.org/ci_reporter/
 
 !! add your own experience / gotchas !!
