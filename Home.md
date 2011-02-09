@@ -14,7 +14,7 @@ At file config/sphinx.yml in test or cucumber section:
 ## With capybara(~>0.4.0)+selenium -- by [rgo](https://github.com/rgo)
     Capybara.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
 
-## With ci_reporter
+## With ci_reporter -- by [morganchristiansson](https://github.com/morganchristiansson)
 
     export CI_REPORTS=results
 
