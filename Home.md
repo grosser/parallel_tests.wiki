@@ -33,6 +33,8 @@ Run the tasks like this:
 Or without rake like this:
     bundle exec $(bundle show parallel_tests)/bin/parallel_test --type features -o '--format junit --out ${CI_REPORTS} --no-profile -r features'
 
+Also! Because of the custom formatters produce no output results, the gem assumes the build failed and will print "Features Failed" or "Tests Failed" and exit with non-zero exit code. All tests will still have been correctly logged to $CI_REPORTS though so this can be ignored.
+
 For more information on how to configure ci_reporter check under advanced usage on http://caldersphere.rubyforge.org/ci_reporter/
 
 !! add your own experience / gotchas !!
