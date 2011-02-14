@@ -14,6 +14,19 @@ At file config/sphinx.yml in test or cucumber section:
 ## With capybara(~>0.4.0)+selenium -- by [rgo](https://github.com/rgo)
     Capybara.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
 
+## With capybara(=0.3.9)/Rails 2.3 -- by [xunker](https://github.com/xunker)
+Add to features/support/env.rb:
+
+if ENV['TEST_ENV_NUMBER']
+  class Capybara::Server
+    def find_available_port
+      @port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
+      @port += 1 while is_port_open?(@port) and not is_running_on_port?(@port)
+    end
+  end
+end
+
+
 ## With ci_reporter -- by [morganchristiansson](https://github.com/morganchristiansson)
 
     export CI_REPORTS=results
