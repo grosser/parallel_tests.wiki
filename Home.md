@@ -17,6 +17,7 @@ At file config/sphinx.yml in test or cucumber section:
 ## With capybara(=0.3.9)/Rails 2.3 -- by [xunker](https://github.com/xunker)
 Add to features/support/env.rb:
 
+```ruby
 if ENV['TEST_ENV_NUMBER']
   class Capybara::Server
     def find_available_port
@@ -25,7 +26,7 @@ if ENV['TEST_ENV_NUMBER']
     end
   end
 end
-
+```
 
 ## With ci_reporter -- by [morganchristiansson](https://github.com/morganchristiansson)
 
