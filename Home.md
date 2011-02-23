@@ -28,7 +28,7 @@ if ENV['TEST_ENV_NUMBER']
 end
 ```
 
-## With ci_reporter -- by [morganchristiansson](https://github.com/morganchristiansson)
+## With ci_reporter for rspec -- by [morganchristiansson](https://github.com/morganchristiansson)
 
     export CI_REPORTS=results
 
@@ -49,5 +49,29 @@ Or without rake like this:
     bundle exec $(bundle show parallel_tests)/bin/parallel_test --type features -o '--format progress --format junit --out ${CI_REPORTS} --no-profile -r features'
 
 For more information on how to configure ci_reporter check under advanced usage on http://caldersphere.rubyforge.org/ci_reporter/
+
+## With ci_reporter for test_unit -- by [phoet](https://github.com/phoet)
+
+See this [issue 29](https://github.com/grosser/parallel_tests/issues/closed#issue/29) for more information:
+
+    # add the ci_reporter to create reports for test-runs, since parallel_tests is not invoked through rake
+    puts "running on #{Socket.gethostname}"
+    if /buildserver/ =~ Socket.gethostname
+      require 'ci/reporter/test_unit'
+      module Test
+        module Unit
+          module UI
+            module Console
+              class TestRunner
+                def create_mediator(suite)
+                  # swap in ci_reporter custom mediator
+                  return CI::Reporter::TestUnit.new(suite)
+                end
+              end
+            end
+          end
+        end
+      end
+    end
 
 !! add your own experience / gotchas !!
