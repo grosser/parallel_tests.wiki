@@ -74,4 +74,8 @@ See this [issue 29](https://github.com/grosser/parallel_tests/issues/closed#issu
       end
     end
 
+## Features not running in subdirectories
+
+If you have put your features into subdirectories you may have problems running them in parallel as it will not find your step_definitions. To work around this I put all my features into the features directory.
+
 !! add your own experience / gotchas !!
