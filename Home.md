@@ -32,15 +32,16 @@ end
 
     export CI_REPORTS=results
 
-Add spec/parallel_specs.opts with the contents:
-    --format progress
-    --require ci/reporter/rake/rspec_loader
-    --format CI::Reporter::RSpec:/dev/null
+Add spec/parallel_specs.opts with the contents:  
+    --format progress  
+    --require ci/reporter/rake/rspec_loader  
+    --format CI::Reporter::RSpec:/dev/null  
+  
+Our project has the following in test/test_helper.rb  
 
-Our project has the following in test/test_helper.rb
-    if ENV["CI_REPORTS"] == "results"
-      require "ci/reporter/rake/test_unit_loader"
-    end
+    if ENV["CI_REPORTS"] == "results"  
+      require "ci/reporter/rake/test_unit_loader"  
+    end  
 
 Run the tasks like this:
     rake "parallel:features[,,--format progress --format junit --out ${CI_REPORTS} --no-profile -r features]"
