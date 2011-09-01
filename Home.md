@@ -79,6 +79,10 @@ See this [issue 29](https://github.com/grosser/parallel_tests/issues/closed#issu
 
 ## Features not running in subdirectories
 
-If you have put your features into subdirectories you may have problems running them in parallel as it will not find your step_definitions. To work around this I put all my features into the features directory.
+<strike>If you have put your features into subdirectories you may have problems running them in parallel as it will not find your step_definitions. To work around this I put all my features into the features directory.</strike>
+
+You have to require features/ folder for cucumber in order to load step definitions.
+
+     rake "parallel:features[4, '', '-rfeatures/']"
 
 !! add your own experience / gotchas !!
