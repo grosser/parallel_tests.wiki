@@ -85,4 +85,6 @@ You have to require features/ folder for cucumber in order to load step definiti
 
      rake "parallel:features[4, '', '-rfeatures/']"
 
+If you want it to work with `rake parallel:features` add `-rfeatures/` to the end of `std_opts` in `config/cucumber.yml`
+
 !! add your own experience / gotchas !!
