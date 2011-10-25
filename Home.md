@@ -77,6 +77,15 @@ See this [issue 29](https://github.com/grosser/parallel_tests/issues/closed#issu
       end
     end
 
+## With DatabaseCleaner for RSpec -- by [sciprog](https://github.com/sciprog)
+See [issue 66](https://github.com/grosser/parallel_tests/issues/66) for more information.
+
+    Do not use the truncation strategy in DatabaseCleaner, in your RSpec config. 
+    This strategy seems to cause a bottleneck which will negate any gain made 
+    through parallelization of your tests. If possible, use the transaction strategy
+    over the truncation strategy.
+        *Note: This issue does not seem to exist in relation to features, only to specs.
+
 ## Features not running in subdirectories
 
 <strike>If you have put your features into subdirectories you may have problems running them in parallel as it will not find your step_definitions. To work around this I put all my features into the features directory.</strike>
@@ -86,5 +95,6 @@ You have to require features/ folder for cucumber in order to load step definiti
      rake "parallel:features[4, '', '-rfeatures/']"
 
 If you want it to work with `rake parallel:features` add `-rfeatures/` to the end of `std_opts` in `config/cucumber.yml`
+
 
 !! add your own experience / gotchas !!
