@@ -15,9 +15,9 @@ def test_stream(command, options = {})
     if options[:colorize]
       out.gsub!(/F([\w\/])/,'__f__\1') # take the F out
       out.gsub!(/([\w\/])\./,'\1__d__') # take . out
-      out.gsub!("\.", "\033[32m.\033[0m") # green
-      out.gsub!("F", "\033[31mF\033[0m") # red
-      out.gsub!("*", "\033[33m*\033[0m") # orange
+      out.gsub!("\.", "\\033[32m.\\033[0m") # green
+      out.gsub!("F", "\\033[31mF\\033[0m") # red
+      out.gsub!("*", "\\033[33m*\\033[0m") # orange
       out.gsub!("__f__", "F") # put back
       out.gsub!("__d__", ".") # put back
     end  
