@@ -2,7 +2,7 @@ You can also run your tests over capistrano, on a remote machine, assuming you h
 
 If you run your tests over capistrano, you can get the same output as locally, with:
 
-```
+```ruby
 task :test do
   [some preparatory stuff]
   test_stream "rake parallel:spec 2>&1", :colorize => true
