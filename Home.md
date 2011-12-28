@@ -96,5 +96,25 @@ You have to require features/ folder for cucumber in order to load step definiti
 
 If you want it to work with `rake parallel:features` add `-rfeatures/` to the end of `std_opts` in `config/cucumber.yml`
 
+## Disable parallel run for certain cases (cucumber)
+
+If you do not have scenarios for warrant a separate instance of external service as described in sphinx section above, create a "mutex" in your env.rb file
+
+```ruby
+Before("@solr") do
+  #we do not want solr tests to run in parallel, so let's simulate a mutex
+  while File.exists?("tmp/cucumber_solr")
+    sleep(0.2)
+  end
+  File.open("tmp/cucumber_solr", "w") {}
+  Sunspot.session = $original_sunspot_session
+  Sunspot.remove_all!
+  # or do other things
+end
+
+After("@solr") do
+  File.delete("tmp/cucumber_solr")
+end
+```
 
 !! add your own experience / gotchas !!
