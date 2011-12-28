@@ -98,7 +98,7 @@ If you want it to work with `rake parallel:features` add `-rfeatures/` to the en
 
 ## Disable parallel run for certain cases (cucumber)
 
-If you do not have scenarios for warrant a separate instance of external service as described in sphinx section above, create a "mutex" in your env.rb file
+If you do not have enough scenarios to warrant a separate instance of external service as described in sphinx section above, create a "mutex" in your env.rb file
 
 ```ruby
 Before("@solr") do
