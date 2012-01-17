@@ -13,9 +13,9 @@ def test_stream(command, options = {})
     trap("INT") { puts 'Interrupted'; exit 0; } 
 
     if options[:colorize]
-      out.gsub!(/(?<= ^|[\.F*] ) \. (?= $|[\.F*] )/x, "\033[32m.\033[0m") # green
-      out.gsub!(/(?<= ^|[\.F*] )  F (?= $|[\.F*] )/x, "\033[31mF\033[0m") # red
-      out.gsub!(/(?<= ^|[\.F*] ) \* (?= $|[\.F*] )/x, "\033[33m*\033[0m") # orange
+      out.gsub!(/(?<= ^|[\.F*] ) \. (?= $|[\.F*] )/x, "\\033[32m.\\033[0m") # green
+      out.gsub!(/(?<= ^|[\.F*] )  F (?= $|[\.F*] )/x, "\\033[31mF\\033[0m") # red
+      out.gsub!(/(?<= ^|[\.F*] ) \* (?= $|[\.F*] )/x, "\\033[33m*\\033[0m") # orange
     end  
 
     print out
