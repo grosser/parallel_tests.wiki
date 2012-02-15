@@ -117,4 +117,20 @@ After("@solr") do
 end
 ```
 
+## Fixing "unable to bind to locking port 7054 within 45 seconds ..." error 
+
+When running with cucumber + capybara + selenium-webdriver (w firefox), this error may be encountered due to firing of too many firefox instances altogether. To fix this issue, add the following to features/support/env.rb:
+
+```
+unless (env_no = ENV['TEST_ENV_NUMBER'].to_i).zero?
+  # As described in the readme
+  Capybara.server_port = 8888 + env_no
+
+  # Enforces a sleep time, i need to multiply by 10 to achieve consistent results on
+  # my 8 cores vm, may work for less though.
+  sleep env_no * 10 
+end
+
+```
+
 !! add your own experience / gotchas !!
