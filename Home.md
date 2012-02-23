@@ -133,4 +133,13 @@ end
 
 ```
 
+## With action_mailer_cache_delivery (~> 0.3.2)
+
+You may get unexpected errors like `EOFError`. If so, make sure cache files differ for processes. Change you `config/environment/test.rb`
+
+```ruby
+config.action_mailer.cache_settings = { :location => "#{Rails.root}/tmp/cache/action_mailer_cache_delivery#{ENV['TEST_ENV_NUMBER']}.cache" }
+```
+
+
 !! add your own experience / gotchas !!
