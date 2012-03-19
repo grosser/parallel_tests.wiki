@@ -141,5 +141,17 @@ You may get unexpected errors like `EOFError`. If so, make sure cache files diff
 config.action_mailer.cache_settings = { :location => "#{Rails.root}/tmp/cache/action_mailer_cache_delivery#{ENV['TEST_ENV_NUMBER']}.cache" }
 ```
 
+## With RSpec + Sunspot
+It's best to use with [sunspot-rails-tester](https://github.com/justinko/sunspot-rails-tester). Then you don't need to run solr with rake task. For this you will only have to update config/sunspot.yml you can make it like this:
+
+```yaml
+
+test:
+  solr:
+    hostname: localhost
+    port: <%= 8981 + ENV['TEST_ENV_NUMBER'].to_i %>
+    log_level: WARNING
+    data_path: <%= File.join(::Rails.root, 'solr', 'data', ::Rails.env, ENV['TEST_ENV_NUMBER'].to_i.to_s) %>
+```
 
 !! add your own experience / gotchas !!
