@@ -154,4 +154,15 @@ test:
     data_path: <%= File.join(::Rails.root, 'solr', 'data', ::Rails.env, ENV['TEST_ENV_NUMBER'].to_i.to_s) %>
 ```
 
+## With Timecop -- by [ledermann](https://github.com/ledermann)
+
+[Timecop](https://github.com/travisjeffery/timecop) helps you to test time dependent code, but may cause conflicts with the RuntimeLogger, so measuring process runtime fails. Solution: Make sure that after a spec/test is finished any changes made by Timecop are rolled back. For this, you can use the block syntax (`Timecrop.freeze do ... end`) or add this to your rspec_helper (if you are using RSpec):
+
+    config.after :each do
+      Timecop.return
+    end
+
+**Important:** Don't use `config.before`, because this will reset Timecop before the next spec, not right after the current spec - which is too late and confuses parallel_tests.
+
+
 !! add your own experience / gotchas !!
