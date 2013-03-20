@@ -164,5 +164,8 @@ test:
 
 **Important:** Don't use `config.before`, because this will reset Timecop before the next spec, not right after the current spec - which is too late and confuses parallel_tests.
 
+## With TeamCity -- by [aaronjensen](https://github.com/aaronjensen)
+
+TeamCity has its own logger so you'll need to use the `--serialize-stdout` flag when you run anything in parallel. You'll need to use a custom rake task or script and call `parallel_rspec`/`parallel_test`/`parallel_cucumber` directly.
 
 !! add your own experience / gotchas !!
