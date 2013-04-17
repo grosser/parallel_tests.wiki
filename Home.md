@@ -133,7 +133,7 @@ end
 
 ```
 
-## With action_mailer_cache_delivery (~> 0.3.2)
+## With action_mailer_cache_delivery (~> 0.3.2) -- by [p0deje](https://github.com/p0deje)
 
 You may get unexpected errors like `EOFError`. If so, make sure cache files differ for processes. Change you `config/environment/test.rb`
 
