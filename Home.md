@@ -34,24 +34,39 @@ end
 
     export CI_REPORTS=results
 
-Add spec/parallel_specs.opts with the contents:  
-    --format progress  
-    --require ci/reporter/rake/rspec_loader  
-    --format CI::Reporter::RSpec:/dev/null  
-  
-Our project has the following in test/test_helper.rb  
+Add spec/parallel_specs.opts with the contents:
 
-    if ENV["CI_REPORTS"] == "results"  
-      require "ci/reporter/rake/test_unit_loader"  
-    end  
+    --format progress
+    --require ci/reporter/rake/rspec_loader
+    --format CI::Reporter::RSpec:/dev/null
+
+Our project has the following in test/test_helper.rb
+
+    if ENV["CI_REPORTS"] == "results"
+      require "ci/reporter/rake/test_unit_loader"
+    end
 
 Run the tasks like this:
+
     rake "parallel:features[,,--format progress --format junit --out ${CI_REPORTS} --no-profile -r features]"
 
 Or without rake like this:
+
     bundle exec $(bundle show parallel_tests)/bin/parallel_test --type features -o '--format progress --format junit --out ${CI_REPORTS} --no-profile -r features'
 
+### with .rspec_parallel
+
+Add following to `RAILS_ROOT/.rspec_parallel`.
+
+    --format progress
+    --require ci/reporter/rake/rspec_loader
+    --format CI::Reporter::RSpec
+
+Run `rake parallel:spec`, then rspec generates reports in `spec/reports`.
+
+
 For more information on how to configure ci_reporter check under advanced usage on http://caldersphere.rubyforge.org/ci_reporter/
+
 
 ## With ci_reporter for test_unit -- by [phoet](https://github.com/phoet)
 
@@ -80,8 +95,8 @@ See this [issue 29](https://github.com/grosser/parallel_tests/issues/closed#issu
 ## With DatabaseCleaner for RSpec -- by [sciprog](https://github.com/sciprog)
 See [issue 66](https://github.com/grosser/parallel_tests/issues/66) for more information.
 
-    Do not use the truncation strategy in DatabaseCleaner, in your RSpec config. 
-    This strategy seems to cause a bottleneck which will negate any gain made 
+    Do not use the truncation strategy in DatabaseCleaner, in your RSpec config.
+    This strategy seems to cause a bottleneck which will negate any gain made
     through parallelization of your tests. If possible, use the transaction strategy
     over the truncation strategy.
         *Note: This issue does not seem to exist in relation to features, only to specs.
@@ -117,7 +132,7 @@ After("@solr") do
 end
 ```
 
-## Fixing "unable to bind to locking port 7054 within 45 seconds ..." error 
+## Fixing "unable to bind to locking port 7054 within 45 seconds ..." error
 
 When running with cucumber + capybara + selenium-webdriver (w firefox), this error may be encountered due to firing of too many firefox instances altogether. To fix this issue, add the following to features/support/env.rb:
 
@@ -128,7 +143,7 @@ unless (env_no = ENV['TEST_ENV_NUMBER'].to_i).zero?
 
   # Enforces a sleep time, i need to multiply by 10 to achieve consistent results on
   # my 8 cores vm, may work for less though.
-  sleep env_no * 10 
+  sleep env_no * 10
 end
 
 ```
