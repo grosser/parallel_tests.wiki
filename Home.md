@@ -1,17 +1,17 @@
 # Getting stuff running
-## With sphinx -- by [rgo](https://github.com/rgo)
-At file config/sphinx.yml in test or cucumber section:
+## With sphinx -- by [ujh](https://github.com/ujh)
+At file config/sphinx.yml in the test section:
 
 ```
-cucumber:
-  port: <%= 9313 + ENV['TEST_ENV_NUMBER'].to_i %>
-  searchd_file_path: <%= "#{RAILS_ROOT}/db/sphinx/sphinx.#{ENV['TEST_ENV_NUMBER'].to_i}" %>
-  config_file: <%= "#{RAILS_ROOT}/config/cucumber.#{ENV['TEST_ENV_NUMBER'].to_i}.sphinx.conf" %>
-  searchd_log_file: <%= "#{RAILS_ROOT}/log/searchd.#{ENV['TEST_ENV_NUMBER'].to_i}.log" %>
-  query_log_file: <%= "#{RAILS_ROOT}/log/searchd.query.#{ENV['TEST_ENV_NUMBER'].to_i}.log" %>
-  pid_file: <%= "#{RAILS_ROOT}/log/searchd.#{ENV['TEST_ENV_NUMBER'].to_i}.pid" %>
+test:
+  mysql41: <%= 9313 + ENV['TEST_ENV_NUMBER'].to_i %>
+  indices_location: <%= File.join(Rails.root, "db", "sphinx", "test#{ENV['TEST_ENV_NUMBER']}") %>
+  configuration_file: <%= File.join(Rails.root, "config", "test#{ENV['TEST_ENV_NUMBER']}.sphinx.conf")%>
+  log: <%= File.join(Rails.root, "log", "test#{ENV['TEST_ENV_NUMBER']}.searchd.log") %>
+  query_log: <%= File.join(Rails.root, "log", "test#{ENV['TEST_ENV_NUMBER']}.searchd.query.log") %>
+  binlog_path: <%= File.join(Rails.root, "tmp", "binlog", "test#{ENV['TEST_ENV_NUMBER']}") %>
+  pid_file: <%= File.join(Rails.root, "tmp", "pids", "test#{ENV['TEST_ENV_NUMBER']}.sphinx.pid") %>
 ```
-( I think searchd_log_file and query_log_file are not mandatory. )
 
 ## With capybara(~>0.4.0)+selenium -- by [rgo](https://github.com/rgo)
     Capybara.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
