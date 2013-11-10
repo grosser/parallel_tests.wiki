@@ -30,6 +30,17 @@ if ENV['TEST_ENV_NUMBER']
 end
 ```
 
+## With rspec_junit_formatter -- by [jgarber](https://github.com/jgarber)
+
+I've had better results with rspec_junit_formatter than with ci_reporter. Parallelizing it is easy!
+
+Add this to `.rspec_parallel`:
+
+    --format RspecJunitFormatter
+    --out tmp/rspec<%= ENV['TEST_ENV_NUMBER'] %>.xml
+
+Then configure Jenkins to publish JUnit test result report with `tmp/rspec*.xml` for "Test report XMLs".
+
 ## With ci_reporter for rspec -- by [morganchristiansson](https://github.com/morganchristiansson)
 
     export CI_REPORTS=results
