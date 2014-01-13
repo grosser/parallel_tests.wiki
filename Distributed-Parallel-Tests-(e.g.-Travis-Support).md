@@ -1,6 +1,6 @@
 # Running parallel builds across multiple machines
 
-Use the `--only-group` feature if you want parallel_tests to handle grouping your tests, but need to run your tests across multiple machines. Using this option, parallel_tests will group your tests (based on filesize) into the number of groups you specify with the `-n` options, but will only run the group specified with the `only-group` option. Files are grouped by filesize to ensure the grouping is consistent across different machines. 
+Use the `--only-group` feature if you want parallel_tests to handle grouping your tests, but need to run your tests across multiple machines. Using this option, parallel_tests will group your tests (based on filesize) into the number of groups you specify with the `-n` option, but will only run the group specified with the `only-group` option. Files are grouped by filesize to ensure the grouping is consistent across different machines. 
 
 For example, let's say you have access to many small machines (read: single core) to run your testing suite. It doesn't make sense to run the tests in parallel on one machine, since it probably wont speed up much given the single core. In this scenario you can use the `--only-group` option to run the tests in parallel across a number of machines. So each machine would run a slightly different command:
 
