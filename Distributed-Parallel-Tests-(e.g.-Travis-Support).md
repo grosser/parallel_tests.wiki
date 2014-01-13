@@ -23,7 +23,7 @@ Of course it's up to you to collect and aggregate the results of the tests at th
 
 ## Travis Support
 
-This option makes it extremely easy to parallelize your builds on Travis CI. Simply setup a matrix build and command like so (example with rspec):
+The `--only-group` option makes it extremely easy to parallelize your builds on Travis CI. Simply specify your matrix and script like so (example with rspec):
 
 ```yaml
 ...
