@@ -1,0 +1,41 @@
+# Distributed Parallel Tests (e.g. Travis Support)
+
+Use the `--only-group` feature if you want parallel_tests to handle grouping your tests, but need to run your tests across multiple machines. Using this option, parallel_tests will group your tests (based on filesize) into the number of groups you specify with the `-n` options, but will only run the group specified with the `only-group` option. Files are grouped by filesize to ensure the grouping is consistent across different machines. 
+
+For example, let's say you have access to many small machines (read: single core) to run your testing suite. It doesn't make sense to run the tests in parallel on one machine, since it probably wont speed up much given the single core. In this scenario you can use the `--only-group` option to run the tests in parallel across a number of machines. So each machine would run a slightly different command:
+
+Machine one:
+```bash
+parallel_tests test -n 3 --only-group 1
+```
+
+Machine two:
+```bash
+parallel_tests test -n 3 --only-group 2
+```
+
+Machine three:
+```bash
+parallel_tests test -n 3 --only-group 3
+```
+
+Of course it's up to you to collect and aggregate the results of the tests at this point. 
+
+## Travis Support
+
+This option makes it extremely easy to parallelize your builds on Travis CI. Simply setup a matrix build and command like so (example with rspec):
+
+```yaml
+...
+matrix:
+  - "NUM_GROUPS=5 GROUP=1"
+  - "NUM_GROUPS=5 GROUP=2"
+  - "NUM_GROUPS=5 GROUP=3"
+  - "NUM_GROUPS=5 GROUP=4"
+  - "NUM_GROUPS=5 GROUP=5"
+
+script:
+  - bundle exec parallel_tests spec/ -n $NUM_GROUPS --only-group $GROUP --group-by filesize --type rspec
+```
+
+Now parallel_tests will take care of grouping your tests for you, and run one group per build worker.
