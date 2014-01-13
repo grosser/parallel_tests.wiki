@@ -21,7 +21,7 @@ parallel_tests test -n 3 --only-group 3
 
 Of course it's up to you to collect and aggregate the results of the tests at this point. 
 
-## Travis Support
+## Travis CI Support
 
 The `--only-group` option makes it extremely easy to parallelize your builds on Travis CI. Simply specify your matrix and script like so (example with rspec):
 
