@@ -1,4 +1,4 @@
-# Distributed Parallel Tests (e.g. Travis Support)
+# Running parallel builds across multiple machines
 
 Use the `--only-group` feature if you want parallel_tests to handle grouping your tests, but need to run your tests across multiple machines. Using this option, parallel_tests will group your tests (based on filesize) into the number of groups you specify with the `-n` options, but will only run the group specified with the `only-group` option. Files are grouped by filesize to ensure the grouping is consistent across different machines. 
 
