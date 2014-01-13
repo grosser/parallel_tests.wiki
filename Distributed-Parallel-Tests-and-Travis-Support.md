@@ -21,6 +21,8 @@ parallel_tests test -n 3 --only-group 3
 
 Of course it's up to you to collect and aggregate the results of the tests at this point. 
 
+Note that enabling the `--only-group` option means that EVERY group is treated as being the first parallel test (and TEST_ENV_NUMBER is blank). This is because if you're running the tests on separate machines, there's no need to configure a database, etc. for every test group. 
+
 ## Travis CI Support
 
 The `--only-group` option makes it extremely easy to parallelize your builds on Travis CI. Simply specify your matrix and script like so (example with rspec):
