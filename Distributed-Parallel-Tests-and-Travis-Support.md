@@ -29,7 +29,7 @@ The `--only-group` option makes it extremely easy to parallelize your builds on 
 
 ```yaml
 ...
-matrix:
+env:
   - "NUM_GROUPS=5 GROUP=1"
   - "NUM_GROUPS=5 GROUP=2"
   - "NUM_GROUPS=5 GROUP=3"
