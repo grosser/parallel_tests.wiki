@@ -194,4 +194,20 @@ test:
 
 TeamCity has its own logger so you'll need to use the `--serialize-stdout` flag when you run anything in parallel. You'll need to use a custom rake task or script and call `parallel_rspec`/`parallel_test`/`parallel_cucumber` directly.
 
+## With SPORK
+Spork helps minimize the rails load time per-core, only performing it once. On my 8-virtual core rMBP this saved me 20 seconds, running 1000 tests that used to take 65 seconds in just under 15 seconds. 
+
+The problem is spork seems not to use the separate database instances configured by rake parallel:create so we get a slew of DB lock issues. However, if we configure rspec to use _in-memory_ databases, this problem goes away. 
+This [post](http://philippe.bourgau.net/simplest-way-to-speed-up-rspec-with-in-memory-sqlite-db/)
+shows how, but basically just add 
+```
+setup_sqlite_db = lambda do
+  ActiveRecord::Base.establish_connection(adapter: 'sqlite3', database: ':memory:')
+  load "#{Rails.root.to_s}/db/schema.rb" # use db agnostic schema by default
+end
+silence_stream(STDOUT, &setup_sqlite_db)
+```
+to the bottom of your spec_helper.rb, and voila!
+
+
 !! add your own experience / gotchas !!
