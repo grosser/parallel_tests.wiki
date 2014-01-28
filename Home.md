@@ -209,5 +209,13 @@ silence_stream(STDOUT, &setup_sqlite_db)
 ```
 to the bottom of your spec_helper.rb, and voila!
 
+## Gotcha (Conflict with Simplecov and json)
+parallel_tests, simplecov, and json do not seem to play well together.  Caused a number of errors in the form:
+```
+/.rvm/gems/ruby-1.9.3-p484@mercury/gems/json-1.8.1/lib/json/common.rb:155:in `parse': 795: unexpected token at 'null, (MultiJson::LoadError)
+```
+
+Until a better workaround is found, remove simplecov from your project.
+
 
 !! add your own experience / gotchas !!
