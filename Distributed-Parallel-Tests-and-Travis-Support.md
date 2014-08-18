@@ -37,7 +37,7 @@ env:
   - "NUM_GROUPS=5 GROUP=5"
 
 script:
-  - bundle exec parallel_tests spec/ -n $NUM_GROUPS --only-group $GROUP --group-by filesize --type rspec
+  - bundle exec parallel_test spec/ -n $NUM_GROUPS --only-group $GROUP --group-by filesize --type rspec
 ```
 
 Now parallel_tests will take care of grouping your tests for you, and run one group per build worker.
