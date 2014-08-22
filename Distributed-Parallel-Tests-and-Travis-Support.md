@@ -6,17 +6,17 @@ For example, let's say you have access to many small machines (read: single core
 
 Machine one:
 ```bash
-parallel_tests test -n 6 --only-group 1,2
+parallel_test test -n 6 --only-group 1,2
 ```
 
 Machine two:
 ```bash
-parallel_tests test -n 6 --only-group 3,4
+parallel_test test -n 6 --only-group 3,4
 ```
 
 Machine three:
 ```bash
-parallel_tests test -n 6 --only-group 5,6
+parallel_test test -n 6 --only-group 5,6
 ```
 
 Of course it's up to you to collect and aggregate the results of the tests at this point. 
