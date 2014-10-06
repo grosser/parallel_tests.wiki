@@ -193,7 +193,7 @@ test:
 
 ## With Timecop -- by [ledermann](https://github.com/ledermann)
 
-[Timecop](https://github.com/travisjeffery/timecop) helps you to test time dependent code, but may cause conflicts with the RuntimeLogger, so measuring process runtime fails. Solution: Make sure that after a spec/test is finished any changes made by Timecop are rolled back. For this, you can use the block syntax (`Timecrop.freeze do ... end`) or add this to your rspec_helper (if you are using RSpec):
+[Timecop](https://github.com/travisjeffery/timecop) helps you to test time dependent code, but may cause conflicts with the RuntimeLogger, so measuring process runtime fails. Solution: Make sure that after a spec/test is finished any changes made by Timecop are rolled back. For this, you can use the block syntax (`Timecop.freeze do ... end`) or add this to your rspec_helper (if you are using RSpec):
 
     config.after :each do
       Timecop.return
