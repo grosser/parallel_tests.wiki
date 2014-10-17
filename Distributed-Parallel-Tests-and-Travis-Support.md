@@ -30,12 +30,12 @@ The `--only-group` option makes it extremely easy to parallelize your builds on 
 ```yaml
 ...
 env:
-  - "NUM_GROUPS=6 GROUPS=1,2"
-  - "NUM_GROUPS=6 GROUPS=3,4"
-  - "NUM_GROUPS=6 GROUPS=5,6"
+  - "TEST_NUM_GROUPS=6 TEST_GROUPS=1,2"
+  - "TEST_NUM_GROUPS=6 TEST_GROUPS=3,4"
+  - "TEST_NUM_GROUPS=6 TEST_GROUPS=5,6"
 
 script:
-  - bundle exec parallel_test spec/ -n $NUM_GROUPS --only-group $GROUPS --group-by filesize --type rspec
+  - bundle exec parallel_test spec/ -n $TEST_NUM_GROUPS --only-group $TEST_GROUPS --group-by filesize --type rspec
 ```
 
 Now parallel_tests will take care of grouping your tests for you, and run one group per build worker.
