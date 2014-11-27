@@ -228,5 +228,10 @@ parallel_tests, simplecov, and json do not seem to play well together.  Caused a
 
 Until a better workaround is found, remove simplecov from your project.
 
+## With spring and bundler
 
+I had some starting-up errors with bundler complaining about missing gems while running bundle exec rake parallel:spec with Rails 3, and disabling Spring fixed it: 
+```
+DISABLE_SPRING=1 bundle exec rake parallel:spec 2> /dev/null
+```
 !! add your own experience / gotchas !!
