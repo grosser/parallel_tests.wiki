@@ -30,12 +30,16 @@ The `--only-group` option makes it extremely easy to parallelize your builds on 
 ```yaml
 ...
 env:
-  - "TEST_NUM_GROUPS=6 TEST_GROUPS=1,2"
-  - "TEST_NUM_GROUPS=6 TEST_GROUPS=3,4"
-  - "TEST_NUM_GROUPS=6 TEST_GROUPS=5,6"
+  - "TEST_GROUP=1"
+  - "TEST_GROUP=2"
+  - "TEST_GROUP=3"
+  - "TEST_GROUP=4"
+  - "TEST_GROUP=5"
+  - "TEST_GROUP=6"
 
 script:
-  - bundle exec parallel_test spec/ -n $TEST_NUM_GROUPS --only-group $TEST_GROUPS --group-by filesize --type rspec
+  - bundle exec parallel_test spec/ -n 6 --only-group $TEST_GROUP --group-by filesize --type rspec
 ```
 
 Now parallel_tests will take care of grouping your tests for you, and run one group per build worker.
+You can also specify multiple groups per worker to execute 2 processes on travis at once (workers have ~1.5 cpus) with `TEST_GROUP=1,2`
