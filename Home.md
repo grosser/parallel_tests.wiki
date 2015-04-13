@@ -1,4 +1,13 @@
 # Getting stuff running
+
+## Rails file cache -- by [eLobato](https://github.com/eLobato)
+Concurrent access to cache files by different process can easily make your tests fail. Make each process have its own cache file store to avoid this problem.
+
+Add to `config/environments/test.rb`: 
+```ruby
+config.cache_store = :file_store, Rails.root.join("tmp", "cache", "paralleltests#{ENV['TEST_ENV_NUMBER']}"
+```
+
 ## With sphinx -- by [ujh](https://github.com/ujh)
 At file config/sphinx.yml in the test section:
 
@@ -224,4 +233,4 @@ I had some starting-up errors with bundler complaining about missing gems while 
 ```
 DISABLE_SPRING=1 bundle exec rake parallel:spec 2> /dev/null
 ```
-!! add your own experience / gotchas !!
+!! Add your own experience / gotchas !!
