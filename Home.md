@@ -5,7 +5,7 @@ Concurrent access to cache files by different process can easily make your tests
 
 Add to `config/environments/test.rb`: 
 ```ruby
-config.cache_store = :file_store, Rails.root.join("tmp", "cache", "paralleltests#{ENV['TEST_ENV_NUMBER']}"
+config.cache_store = :file_store, Rails.root.join("tmp", "cache", "paralleltests#{ENV['TEST_ENV_NUMBER']}")
 ```
 
 ## With sphinx -- by [ujh](https://github.com/ujh)
