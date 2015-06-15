@@ -233,4 +233,28 @@ I had some starting-up errors with bundler complaining about missing gems while 
 ```
 DISABLE_SPRING=1 bundle exec rake parallel:spec 2> /dev/null
 ```
+
+## Custom script for parallel_test --exec which splits a set of files
+
+Note: PARALLEL_TEST_GROUPS is an environment variable which has the number of test groups in use.  It is unset if running without parallel_test.
+
+```bash
+#!/bin/bash
+# custom_parallel_script.sh
+# Usage: parallel_test --exec ./custom_parallel_script.sh
+
+FILES=$(find . -type f -name \*.rb)
+
+# workaround for the fact that TEST_ENV_NUMBER is '' for the 1st group - default to 1 if unset
+LOCAL_TEST_ENV_NUMBER=${TEST_ENV_NUMBER:-1}
+
+i=0
+for f in $FILES; do
+  if [[ -z "$PARALLEL_TEST_GROUPS" || $(($i % $PARALLEL_TEST_GROUPS)) -eq $LOCAL_TEST_ENV_NUMBER ]]; then
+    echo $f  # real action here
+  fi
+  ((i++))
+done
+```
+
 !! Add your own experience / gotchas !!
