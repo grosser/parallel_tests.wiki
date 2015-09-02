@@ -14,8 +14,8 @@ Sprockets [uses a default cache path](https://github.com/rails/sprockets-rails/b
 Add to `config/environments/test.rb`: 
 ```ruby
 if ENV['TEST_ENV_NUMBER']
-  cache_path = Rails.root.join("tmp/cache/assets/paralleltests#{ENV['TEST_ENV_NUMBER']}")
-  Rails.application.assets.cache = Sprockets::Cache::FileStore.new(cache_path)
+  assets_cache_path = Rails.root.join("tmp/cache/assets/paralleltests#{ENV['TEST_ENV_NUMBER']}")
+  Rails.application.assets.cache = Sprockets::Cache::FileStore.new(assets_cache_path)
 end
 ```
 
