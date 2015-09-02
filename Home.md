@@ -9,12 +9,12 @@ config.cache_store = :file_store, Rails.root.join("tmp", "cache", "paralleltests
 ```
 
 ## Rails Sprockets file cache -- by [jordan-brough](https://github.com/jordan-brough)
-Sprockets [uses a default cache path](https://github.com/rails/sprockets-rails/blob/v2.3.2/lib/sprockets/railtie.rb#L26) of `<rails-root>/tmp/cache/<environment>`.  Concurrent usage of the same cache directory can cause sporadic problems like "ActionView::Template::Error: end of file reached".
+Sprockets [uses a default cache path](https://github.com/rails/sprockets-rails/blob/v2.3.2/lib/sprockets/railtie.rb#L26) of `<rails-root>/tmp/cache/assets/<environment>`.  Concurrent usage of the same cache directory can cause sporadic problems like "ActionView::Template::Error: end of file reached".
 
 Add to `config/environments/test.rb`: 
 ```ruby
 if ENV['TEST_ENV_NUMBER']
-  cache_path = Rails.root.join("tmp/cache/paralleltests#{ENV['TEST_ENV_NUMBER']}")
+  cache_path = Rails.root.join("tmp/cache/assets/paralleltests#{ENV['TEST_ENV_NUMBER']}")
   Rails.application.assets.cache = Sprockets::Cache::FileStore.new(cache_path)
 end
 ```
