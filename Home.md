@@ -268,4 +268,31 @@ for f in $FILES; do
 done
 ```
 
+## Tear down after all processes are done (RSpec)  -- by [demental](https://github.com/demental)
+Say your specs rely on building a js app before suite, and build files must be deleted after suite is finished. ```before(:suite)``` will run after the first process is done, so all the other tests running after that are likely to fail.
+As a workaround, you can create a task and redefine rake parallel:spec
+
+```
+require_relative '../../spec/support/test_tools.rb'
+
+namespace :parallel do
+  desc "Run parallel spec Clear artifact after parallel testing"
+  task :clean_spec => [:spec, :clean]
+
+  desc "Remove artifacts after parallel tests"
+  task :clean do
+    TestTools.remove_build_files
+  end
+end
+```
+
+```
+# In spec_helper.rb
+config.after(:suite) do
+  TestTools.remove_build_files unless ENV.key? 'TEST_ENV_NUMBER'
+end
+```
+Is running regular rspec command, cleanup will be done after(:suite)
+Credits goes to [seuros](https://github.com/seuros) for help on this workaround.
+
 !! Add your own experience / gotchas !!
