@@ -272,7 +272,7 @@ done
 Say your specs rely on building a js app before suite, and build files must be deleted after suite is finished. ```before(:suite)``` will run after the first process is done, so all the other tests running after that are likely to fail.
 As a workaround, you can create a task and redefine rake parallel:spec
 
-```
+```!ruby
 require_relative '../../spec/support/test_tools.rb'
 
 namespace :parallel do
@@ -286,13 +286,23 @@ namespace :parallel do
 end
 ```
 
-```
+```!ruby
 # In spec_helper.rb
 config.after(:suite) do
   TestTools.remove_build_files unless ENV.key? 'TEST_ENV_NUMBER'
 end
 ```
+
+```!ruby
+# spec/support/test_tools.rb
+module TestTools
+  def self.remove_build_files
+    # Doing the cleanup here...
+    FileUtils.rm_rf(Rails.root.join('tmp','test_build'))
+  end
+end
+```
 If running regular rspec command, cleanup will be done after(:suite) as usual. Otherwise, it will be run after rake task parallel:spec is finished.
-Credits goes to [seuros](https://github.com/seuros) for help on this workaround.
+Credits goes to [seuros](https://github.com/seuros) for this workaround.
 
 !! Add your own experience / gotchas !!
