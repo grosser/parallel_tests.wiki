@@ -292,7 +292,7 @@ config.after(:suite) do
   TestTools.remove_build_files unless ENV.key? 'TEST_ENV_NUMBER'
 end
 ```
-Is running regular rspec command, cleanup will be done after(:suite)
+If running regular rspec command, cleanup will be done after(:suite) as usual. Otherwise, it will be run after rake task parallel:spec is finished.
 Credits goes to [seuros](https://github.com/seuros) for help on this workaround.
 
 !! Add your own experience / gotchas !!
