@@ -43,3 +43,5 @@ script:
 
 Now parallel_tests will take care of grouping your tests for you, and run one group per build worker.
 You can also specify multiple groups per worker to execute 2 processes on travis at once (workers have ~1.5 cpus) with `TEST_GROUP=1,2`
+
+for more details and code-coverage + runtime-logging [Big and Fast Tests: Taking our Travis build from 4 hours to 13 minutes](https://developer.zendesk.com/blog/big-and-fast-tests-taking-our-travis-build-from-4-hours-to-13-minutes)
