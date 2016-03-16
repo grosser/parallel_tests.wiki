@@ -2,17 +2,16 @@ Patch spring to reconnect the database and then force-enabled it by running with
 
 ```Ruby
 # config/spring.rb
-require "active_support/core_ext/module/aliasing"
-require "spring/application"
+require 'spring/application'
 
 class Spring::Application
-  def connect_database_with_reconfigure_database
+  alias connect_database_orig connect_database
+
+  def connect_database
     disconnect_database
     reconfigure_database
-    connect_database_without_reconfigure_database
+    connect_database_orig
   end
-
-  alias_method_chain :connect_database, :reconfigure_database
 
   def reconfigure_database
     if active_record_configured?
