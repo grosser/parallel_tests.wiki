@@ -298,4 +298,50 @@ end
 If running regular rspec command, cleanup will be done after(:suite) as usual. Otherwise, it will be run after rake task parallel:spec is finished.
 Credits goes to [seuros](https://github.com/seuros) for this workaround.
 
+## With [searchkick](https://github.com/ankane/searchkick) -- by [emaxi](https://github.com/emaxi)
+
+Set index name based in TEST_ENV_NUMBER for each model using searchkick, example `app/model/product.rb`: 
+```ruby
+class Product < ActiveRecord::Base
+  searchkick index_name: "products#{ENV['TEST_ENV_NUMBER']}"
+end
+```
+
+## With [poltergeist](https://github.com/teampoltergeist/poltergeist) -- by [emaxi](https://github.com/emaxi)
+
+Use different port for each process `spec/spec_helper.rb`: 
+```ruby
+Capybara.register_driver :poltergeist do |app|
+  options = {
+    port: 51674 + ENV['TEST_ENV_NUMBER'].to_i
+  }
+  Capybara::Poltergeist::Driver.new(app, options)
+end
+
+```
+
+## With [mongoid](https://github.com/mongodb/mongoid) -- by [emaxi](https://github.com/emaxi)
+
+At file config/mongoid.yml in the test section:
+
+Mongoid >= 5.x
+```
+test:
+  sessions:
+    default:
+      database: app_name_test<%= ENV['TEST_ENV_NUMBER'] %>
+      hosts:
+        - localhost:27017
+```
+
+Mongoid <= 4.x
+```
+test:
+  client:
+    default:
+      database: app_name_test<%= ENV['TEST_ENV_NUMBER'] %>
+      hosts:
+        - localhost:27017
+```
+
 !! Add your own experience / gotchas !!
