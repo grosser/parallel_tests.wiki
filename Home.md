@@ -344,4 +344,11 @@ test:
         - localhost:27017
 ```
 
+## With [headless](https://github.com/leonid-shevtsov/headless.git) -- by [sauliusgrigaitis](https://github.com/sauliusgrigaitis)
+
+```
+Headless.new(display: 100, reuse: true, destroy_at_exit: false).start
+```
+
+
 !! Add your own experience / gotchas !!
