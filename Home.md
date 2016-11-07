@@ -72,6 +72,8 @@ Add this to `.rspec_parallel`:
 
 Then configure Jenkins to publish JUnit test result report with `tmp/rspec*.xml` for "Test report XMLs".
 
+@danielheath : I've had corrupted xml files with larger numbers of concurrent processes - not sure this is reliable.
+
 ## With ci_reporter for rspec -- by [morganchristiansson](https://github.com/morganchristiansson)
 
     export CI_REPORTS=results
