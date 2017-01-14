@@ -213,6 +213,17 @@ test:
     data_path: <%= File.join(::Rails.root, 'solr', 'data', ::Rails.env, ENV['TEST_ENV_NUMBER'].to_i.to_s) %>
 ```
 
+## With RSpec + Sunspot(>=2.2.0)
+It's best to use with [sunspot-rails-tester](https://github.com/justinko/sunspot-rails-tester). Then you don't need to run solr with rake task. For this you will only have to update config/sunspot.yml you can make it like this:
+
+```yaml
+
+test:
+  solr:
+    port: <%= 8981 + ENV['TEST_ENV_NUMBER'].to_i %>
+    solr_home: <%= File.join(::Rails.root, 'solr', 'data', ::Rails.env, ENV['TEST_ENV_NUMBER'].to_i.to_s) %>
+```
+
 ## With TeamCity -- by [aaronjensen](https://github.com/aaronjensen)
 
 TeamCity has its own logger so you'll need to use the `--serialize-stdout` flag when you run anything in parallel. You'll need to use a custom rake task or script and call `parallel_rspec`/`parallel_test`/`parallel_cucumber` directly.
