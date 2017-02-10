@@ -320,6 +320,14 @@ class Product < ActiveRecord::Base
 end
 ```
 
+You can also override the `.env` via an initializer:
+
+```ruby
+if Rails.env.test?
+  Searchkick.env = "test#{ENV['TEST_ENV_NUMBER']}"
+end
+```
+
 ## With [poltergeist](https://github.com/teampoltergeist/poltergeist) -- by [emaxi](https://github.com/emaxi)
 
 Use different port for each process `spec/spec_helper.rb`: 
