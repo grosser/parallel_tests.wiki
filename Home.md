@@ -328,6 +328,14 @@ if Rails.env.test?
 end
 ```
 
+In 2.2.1 or more you can use `Searchkick.index_suffix`
+
+```ruby
+Searchkick.index_suffix = ENV["TEST_ENV_NUMBER"]
+```
+
+https://github.com/ankane/searchkick#parallel-tests
+
 ## With [poltergeist](https://github.com/teampoltergeist/poltergeist) -- by [emaxi](https://github.com/emaxi)
 
 Use different port for each process `spec/spec_helper.rb`: 
