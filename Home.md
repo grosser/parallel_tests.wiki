@@ -155,6 +155,11 @@ You have to require features/ folder for cucumber in order to load step definiti
 
 If you want it to work with `rake parallel:features` add `-rfeatures/` to the end of `std_opts` in `config/cucumber.yml`
 
+## Using Cucumber release 3 --retry 
+```rake parallel:features[,, --retry 1]```
+* 1 digit used for the number of times you want to retry 
+Rerun file no longer required
+
 ## Disable parallel run for certain cases (cucumber)
 
 If you do not have enough scenarios to warrant a separate instance of external service as described in sphinx section above, create a "mutex" in your env.rb file
