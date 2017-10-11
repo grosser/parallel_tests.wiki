@@ -231,7 +231,17 @@ test:
 
 ## With TeamCity -- by [aaronjensen](https://github.com/aaronjensen)
 
-TeamCity has its own logger so you'll need to use the `--serialize-stdout` flag when you run anything in parallel. You'll need to use a custom rake task or script and call `parallel_rspec`/`parallel_test`/`parallel_cucumber` directly.
+TeamCity has its own logger so you'll need to use the `--serialize-stdout` flag when you run anything in parallel. You'll need to use a custom rake task or script and call `parallel_rspec`/`parallel_test`/`parallel_cucumber` directly. 
+
+You will need this rake task so that TeamCity will calculate the number of specs correctly. However what it does not pick up is duplicated test names within a spec. TeamCity processes this as a duplicate and does not add it to the total spec count.
+
+```
+namespace :teamcity do
+  task parallel_rspec: :environment do
+    sh('parallel_rspec spec --serialize-stdout')
+  end
+end
+```
 
 ## With SPORK
 Spork helps minimize the rails load time per-core, only performing it once. On an 8-virtual core rMBP this saved 20 seconds, running 1000 specs that used to take 65 seconds in just under 15 seconds. 
