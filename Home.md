@@ -395,7 +395,7 @@ Headless.new(display: 100, reuse: true, destroy_at_exit: false).start
 ```
 
 
-## With SIMPLECOV [simplecov](https://github.com/colszowka/simplecov) -- by a grateful user
+## With [simplecov](https://github.com/colszowka/simplecov) -- by a grateful user
 
 To print the simplecov report after ALL threads are finished, to stop printing for each thread, do:
 
