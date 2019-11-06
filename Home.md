@@ -61,6 +61,21 @@ if ENV['TEST_ENV_NUMBER']
 end
 ```
 
+## With Selenium in Docker -- by [ZimbiX](https://github.com/ZimbiX)
+
+In order to [avoid browser crashes](https://github.com/SeleniumHQ/docker-selenium#running-the-images) due to /dev/shm (shared memory) being too small, specify a larger `shm_size`.
+
+If you're running Docker-in-Docker, using the alternative of mounting `/dev/shm` won't work unless you increase the `shm_size` of the outer container.
+
+e.g., with Docker Compose:
+
+```yaml
+services:
+  selenium:
+    image: selenium/standalone-chrome:3.141.59@sha256:d0ed6e04a4b87850beb023e3693c453b825b938af48733c1c56fc671cd41fe51
+    shm_size: 1G
+```
+
 ## With rspec_junit_formatter -- by [jgarber](https://github.com/jgarber)
 
 I've had better results with rspec_junit_formatter than with ci_reporter. Parallelizing it is easy!
