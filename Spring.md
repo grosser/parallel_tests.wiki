@@ -1,3 +1,7 @@
+try https://github.com/DocSpring/spring-commands-parallel-tests
+
+DEPRECATED BELOW
+
 Patch spring to reconnect the database and then force-enabled it by running with `DISABLE_SPRING=0`
 
 ```Ruby
