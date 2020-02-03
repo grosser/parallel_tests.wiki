@@ -453,6 +453,20 @@ RSpec.configure do |config|
   config.silence_filter_announcements = true if ENV['TEST_ENV_NUMBER']
 ```
 
+## With [elasticsearch-extensions](https://github.com/elastic/elasticsearch-ruby/tree/master/elasticsearch-extensions) -- by [thatandromeda]
+
+If you expect to be starting test clusters in parallel, the options with which you initialize them (`Elasticsearch::Extensions::Test::Cluster.start(**es_options)`) must include the following:
+
+```
+es_options = {
+    port: 9250 + ENV['TEST_ENV_NUMBER'].to_i,
+    cluster_name: "cluster#{ENV['TEST_ENV_NUMBER']}",
+    path_data: "/tmp/elasticsearch_test#{ENV['TEST_ENV_NUMBER']}"
+  }
+```
+
+Isolating the ports isn't enough as the nodes you create with each `start` will find each other, causing the health checks on cluster startup to fail as the number of nodes in the cluster won't match the number of nodes specified in its arguments. You have to separate the clusters so they can't find one another.
+
 ***
 
 !! Add your own experience / gotchas !!
