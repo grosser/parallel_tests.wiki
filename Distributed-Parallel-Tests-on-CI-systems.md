@@ -49,7 +49,6 @@ for more details and code-coverage + runtime-logging [Big and Fast Tests: Taking
 
 ## GitLab CI Example
 
-
 Leveraging GitLab-CI's [`parallel`](https://docs.gitlab.com/ee/ci/yaml/#parallel) feature, introducing an advanced parallel_tests/rspec setup can be fairly straight forward.
 
 `.gitlab-ci.yml` file:
