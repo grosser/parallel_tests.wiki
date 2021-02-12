@@ -52,6 +52,7 @@ for more details and code-coverage + runtime-logging [Big and Fast Tests: Taking
 
 Leveraging GitLab-CI's [`parallel`](https://docs.gitlab.com/ee/ci/yaml/#parallel) feature, introducing an advanced parallel_tests/rspec setup can be fairly straight forward.
 
+`.gitlab-ci.yml` file:
 
 ```yaml
 parallel_tests:
@@ -59,6 +60,7 @@ parallel_tests:
   variables:
     PARALLEL_STEPS: 2
   image: ruby
+  stage: test
   services:
     - name: postgres:13
       alias: postgresql
