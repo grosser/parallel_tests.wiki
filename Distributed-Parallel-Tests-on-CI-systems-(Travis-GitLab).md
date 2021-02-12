@@ -45,3 +45,41 @@ Now parallel_tests will take care of grouping your tests for you, and run one gr
 You can also specify multiple groups per worker to execute 2 processes on travis at once (workers have ~1.5 cpus) with `TEST_GROUP=1,2`
 
 for more details and code-coverage + runtime-logging [Big and Fast Tests: Taking our Travis build from 4 hours to 13 minutes](https://web.archive.org/web/20160402185609/https://developer.zendesk.com/blog/big-and-fast-tests-taking-our-travis-build-from-4-hours-to-13-minutes)
+
+
+## GitLab CI Example
+
+
+Leveraging GitLab-CI's [`parallel`](https://docs.gitlab.com/ee/ci/yaml/#parallel) feature, introducing an advanced parallel_tests/rspec setup can be fairly straight forward.
+
+
+```yaml
+parallel_tests:
+  parallel: 8
+  variables:
+    PARALLEL_STEPS: 2
+  image: ruby
+  services:
+    - name: postgres:13
+      alias: postgresql
+  script:
+    - |
+      set -x
+      # steps
+      s="${PARALLEL_STEPS:-2}"
+      # index, adjusted start at 0
+      i="$((${CI_NODE_INDEX:-1}-1))"
+      range="$(seq -s, $(($s*$i+1)) 1 $(($s*$i+$s)))"
+
+      # TOTAL_JOBS = "amount of parallel jobs" times "steps"
+      TOTAL_JOBS="$(( ${CI_NODE_TOTAL:-${s}} * ${s}  ))"
+
+      rake parallel:create["${s}"]
+      rake parallel:rake[db:structure:load,"${s}"]
+      rake parallel:seed["${s}"]
+      export DB_SEED_ALREADY_DONE=1
+
+      rake parallel:rake[sphinx:parallel_setup,"${s}"]
+
+      parallel_rspec -n "${TOTAL_JOBS}" --only-group "${range}" "${SPECS[@]}"
+```
