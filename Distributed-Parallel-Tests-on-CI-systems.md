@@ -53,11 +53,17 @@ Leveraging GitLab-CI's [`parallel`](https://docs.gitlab.com/ee/ci/yaml/#parallel
 
 `.gitlab-ci.yml` file:
 
+
 ```yaml
 parallel_tests:
   parallel: 8
   variables:
-    PARALLEL_STEPS: 2
+    # if you use https://docs.gitlab.com/ee/ci/yaml/#parallel
+    # instead of running parallel per-core, this setting allows you
+    # how many jobs should run per-container in parallel
+    # fallback/default: PARALLEL_STEPS=2
+    # which means that two parallel jobs are running per container
+    PARALLEL_STEPS: ""
   image: ruby
   stage: test
   services:
@@ -66,21 +72,37 @@ parallel_tests:
   script:
     - |
       set -x
-      # steps
-      s="${PARALLEL_STEPS:-2}"
-      # index, adjusted start at 0
-      i="$((${CI_NODE_INDEX:-1}-1))"
-      range="$(seq -s, $(($s*$i+1)) 1 $(($s*$i+$s)))"
 
-      # TOTAL_JOBS = "amount of parallel jobs" times "steps"
-      TOTAL_JOBS="$(( ${CI_NODE_TOTAL:-${s}} * ${s}  ))"
+      # CI_NODE_INDEX is a GitLab variable
+      # telling you at what CI_NODE you are currently running
+      # when you are using https://docs.gitlab.com/ee/ci/yaml/#parallel
+      INDEX="${CI_NODE_INDEX:-}"
+      # CI_NODE_TOTAL is always set by GitLab-CI-runner
+      # if you have not configured 'parallel' CI_NODE_TOTAL=1
+      # otherwise total will be either CPU cores or 1 if not parallelized
+      TOTAL="${CI_NODE_TOTAL:-1}"
+      # how many parallel_steps should run per CI_NODE-host
+      steps="${PARALLEL_STEPS:-2}"
+      # the index, corrected to count at 0 instead of 1
+      index="$((${INDEX}-1))"
 
-      rake parallel:create["${s}"]
-      rake parallel:rake[db:structure:load,"${s}"]
-      rake parallel:seed["${s}"]
+
+      # with steps we allow groups to run
+      START="$(($steps * $index + 1))"
+      STOP="$(($steps * $index + $step))"
+
+      # generate a list of which range of groups should be run
+      # generates something like "1,2" for the first two groups, "3,4"
+      groups="$(seq -s, "${START}" 1 "${STOP}")"
+      # the total amount of job we are running, potentially across multiple hosts
+      TOTAL_JOBS="$(( ${TOTAL} * ${steps} ))"
+
+      rake parallel:create["${steps}"]
+      rake parallel:rake[db:structure:load,"${steps}"]
+      rake parallel:seed["${steps}"]
       export DB_SEED_ALREADY_DONE=1
+      rake parallel:rake[sphinx:parallel_setup,"${steps}"]
 
-      rake parallel:rake[sphinx:parallel_setup,"${s}"]
+      parallel_rspec -n "${TOTAL_JOBS}" --only-group "${groups}" ./spec
 
-      parallel_rspec -n "${TOTAL_JOBS}" --only-group "${range}" "${SPECS[@]}"
 ```
