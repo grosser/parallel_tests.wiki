@@ -94,7 +94,7 @@ parallel_tests:
       # generate a list of which range of groups should be run
       # generates something like "1,2" for the first two groups, "3,4"
       groups="$(seq -s, "${START}" 1 "${STOP}")"
-      # the total amount of job we are running, potentially across multiple hosts
+      # the total amount of job we are running
       TOTAL_JOBS="$(( ${TOTAL} * ${steps} ))"
 
       rake parallel:create["${steps}"]
