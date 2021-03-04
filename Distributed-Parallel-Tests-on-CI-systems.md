@@ -89,7 +89,7 @@ parallel_tests:
 
       # with steps we allow groups to run
       START="$(($steps * $index + 1))"
-      STOP="$(($steps * $index + $step))"
+      STOP="$(($steps * $index + $steps))"
 
       # generate a list of which range of groups should be run
       # generates something like "1,2" for the first two groups, "3,4"
