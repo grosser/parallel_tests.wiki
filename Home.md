@@ -467,6 +467,21 @@ es_options = {
 
 Isolating the ports isn't enough as the nodes you create with each `start` will find each other, causing the health checks on cluster startup to fail as the number of nodes in the cluster won't match the number of nodes specified in its arguments. You have to separate the clusters so they can't find one another.
 
+## with [redis](https://github.com/redis/redis-rb) -- by [yoav](https://github.com/yoav-epstein)
+
+Redis supports up to 16 databases (0 to 15).  If you are clearing the cache before or after every test, make sure that each process is using its own redis database.
+
+```
+db = ENV['TEST_ENV_NUMBER'].nil? ? 1 : (ENV['TEST_ENV_NUMBER'].presence || '1').to_i - 1
+Redis.new(db: db)
+```
+
+Also, make sure to use `redis.flushdb` and not `redis.flushall`
+
+## with [carrierwave](https://github.com/carrierwaveuploader/carrierwave) -- by [yoav](https://github.com/yoav-epstein)
+
+removing all files, in the uploads directory, before or after each test will break other processes. Instead, remove all files before the suite is run.
+
 ***
 
 !! Add your own experience / gotchas !!
