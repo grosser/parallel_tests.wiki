@@ -91,7 +91,7 @@ Then you can configure your CI to publish the JUnit test result report files.
 
 @danielheath : I've had corrupted xml files with larger numbers of concurrent processes - not sure this is reliable.
 
-@dacook: to make all specs appear in the same suite, here's a quick transform to give them all the same name: 
+[dacook](https://github.com/dacook): to make all specs appear in the same suite, here's a quick transform to give them all the same name: 
 ```
 sed -i 's/name="rspec[0-9]"/name="rspec"/' tmp/junit*.xml # rename so they get combined
 ```
