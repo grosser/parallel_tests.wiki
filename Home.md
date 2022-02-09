@@ -85,9 +85,16 @@ Add this to `.rspec_parallel`:
     --format RspecJunitFormatter
     --out tmp/rspec<%= ENV['TEST_ENV_NUMBER'] %>.xml
 
-Then configure Jenkins to publish JUnit test result report with `tmp/rspec*.xml` for "Test report XMLs".
+Then you can configure your CI to publish the JUnit test result report files.
+* Jenkins: use `tmp/rspec*.xml` for "Test report XMLs".
+* Semaphore 2.0: can also handle multiple files, eg `test-results publish tmp/rspec*.xml` (see [docs](https://docs.semaphoreci.com/essentials/test-summary/#setting-up-test-reports) for more detail on setting up).
 
 @danielheath : I've had corrupted xml files with larger numbers of concurrent processes - not sure this is reliable.
+
+@dacook: to make all specs appear in the same suite, here's a quick transform to give them all the same name: 
+```
+sed -i 's/name="rspec[0-9]"/name="rspec"/' tmp/junit*.xml # rename so they get combined
+```
 
 ## With ci_reporter for rspec -- by [morganchristiansson](https://github.com/morganchristiansson)
 
