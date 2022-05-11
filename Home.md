@@ -88,6 +88,7 @@ Add this to `.rspec_parallel`:
 Then you can configure your CI to publish the JUnit test result report files.
 * Jenkins: use `tmp/rspec*.xml` for "Test report XMLs".
 * Semaphore 2.0: can also handle multiple files, eg `test-results publish tmp/rspec*.xml` (see [docs](https://docs.semaphoreci.com/essentials/test-summary/#setting-up-test-reports) for more detail on setting up).
+* GitLab-CI: See [the gradle example](https://docs.gitlab.com/ee/ci/unit_test_reports.html#gradle)
 
 @danielheath : I've had corrupted xml files with larger numbers of concurrent processes - not sure this is reliable.
 
