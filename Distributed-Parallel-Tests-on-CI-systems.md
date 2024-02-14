@@ -117,44 +117,44 @@ rspec:
   name: RSpec groups ${{ matrix.ci_job_index }}
   runs-on: ubuntu-latest
   services:
-      postgres:
+    postgres:
+      ...
+  env:
+    BUNDLE_WITHOUT: "development"
+    CI_TOTAL_JOBS: ${{ matrix.ci_total_jobs }}
+    CI_JOB_INDEX: ${{ matrix.ci_job_index }}
+  strategy:
+    fail-fast: false
+    matrix:
+      # Set N number of parallel jobs you want to run. 
+      # Normally equal to the number of CPU cores but in this case relates to the total number of test groups to be run across all runners.
+      ci_total_jobs: [24]
+      # Remember to update ci_node_index below to 0..N-1
+      # When you run 2 parallel jobs then first job will have index 0, the second job will have index 1 etc. For larger runners runners with more CPU adjust accordingly.
+      ci_job_index:
+        [
+          "0, 1",
+          "2, 3",
+          .....
+          "22, 23"
+        ]
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    - name: Setup Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        bundler-cache: true
+    - name: Run RSpec test on group ${{ matrix.ci_job_index }}
+      env:
         ...
-    env:
-      BUNDLE_WITHOUT: "development"
-      CI_TOTAL_JOBS: ${{ matrix.ci_total_jobs }}
-      CI_JOB_INDEX: ${{ matrix.ci_job_index }}
-    strategy:
-      fail-fast: false
-      matrix:
-        # Set N number of parallel jobs you want to run. 
-        # Normally equal to the number of CPU cores but in this case relates to the total number of test groups to be run across all runners.
-        ci_total_jobs: [24]
-        # Remember to update ci_node_index below to 0..N-1
-        # When you run 2 parallel jobs then first job will have index 0, the second job will have index 1 etc. For larger runners runners with more CPU adjust accordingly.
-        ci_job_index:
-          [
-            "0, 1",
-            "2, 3",
-            .....
-            "22, 23"
-          ]
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
-      - name: Run RSpec test on group ${{ matrix.ci_job_index }}
-        env:
-          ...
-        run: |
-          echo "::group::parallel:setup"
-          bundle exec rake parallel:setup[2]
-          echo "::endgroup::"
-          echo "::group::parallel:spec"
-          bundle exec parallel_rspec -n "${CI_TOTAL_JOBS}" --only-group "${CI_JOB_INDEX}" ./spec
-          echo "::endgroup::"
+      run: |
+        echo "::group::parallel:setup"
+        bundle exec rake parallel:setup[2]
+        echo "::endgroup::"
+        echo "::group::parallel:spec"
+        bundle exec parallel_rspec -n "${CI_TOTAL_JOBS}" --only-group "${CI_JOB_INDEX}" ./spec
+        echo "::endgroup::"
 ```
 
 In the above example `parallel_tests` will take care of grouping your tests for you, and run two groups per runner. The above example runs `15000`+ tests in `5m 47s` with a billable time of `56m`.
