@@ -490,6 +490,13 @@ Also, make sure to use `redis.flushdb` and not `redis.flushall`
 
 removing all files, in the uploads directory, before or after each test will break other processes. Instead, remove all files before the suite is run.
 
+## with activestorage
+
+```yaml
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage#{ENV['TEST_ENV_NUMBER']}") %>
+```
 ***
 
 !! Add your own experience / gotchas !!
