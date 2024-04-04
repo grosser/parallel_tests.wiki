@@ -492,6 +492,7 @@ removing all files, in the uploads directory, before or after each test will bre
 
 ## with activestorage
 
+In `config/storage.yml`, modify `root` to include the test env number:
 ```yaml
 test:
   service: Disk
