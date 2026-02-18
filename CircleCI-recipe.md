@@ -1,4 +1,4 @@
-Here's some slightly redacted code for what worked for me, hopefully all the interesting parts.
+Here's some slightly redacted code for what worked for me, hopefully all the interesting parts. came out of [this issue](https://github.com/grosser/parallel_tests/issues/1026)
 
 
 ```yaml
