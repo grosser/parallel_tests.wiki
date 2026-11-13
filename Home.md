@@ -498,6 +498,15 @@ test:
   service: Disk
   root: <%= Rails.root.join("tmp/storage#{ENV['TEST_ENV_NUMBER']}") %>
 ```
+
+## with Rails log files
+
+In `config/environments/test.rb`, customize the log file path:
+
+```ruby
+config.paths['log'] = "log/test#{ENV['TEST_ENV_NUMBER']}.log"
+```
+
 ***
 
 !! Add your own experience / gotchas !!
